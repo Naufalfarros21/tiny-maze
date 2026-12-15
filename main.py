@@ -1,8 +1,7 @@
-import os
-T,=os.listdir('/input')
-n=open('/input/'+T).read().split()
-t=open('/output/'+T[:-2]+'out','w')
-for d in range(int(n.pop(0))):
-  c,h=int(n.pop(0)),int(n.pop(0))+1;s='#'*h+'#'.join(n.pop(0)for d in range(c))+'#'*h;e=r={s.find('S')};p=0
-  while s.find('E')not in r and r:r={v+a for v in r for a in(1,-1,-h,h)if s[v+a]>'#'}-e;p+=1;e|=r
-  print(r and p or-1,file=t)
+import os;c,=os.listdir('/input');r=open('/input/'+c).read().split()[1:]
+while r:
+ h=int(r[1])+1;b=int(r[0]);s='#'*h+'#'.join(r[2:2+b])+'#'*h;r=r[2+b:];p=[s.find('S')];e={p[0]:0}
+ for i in p:
+  for a in i-h,i+h,i-1,i+1:
+   if s[a]>'#'and a not in e:p+=[a];e[a]=e[i]+1
+ print(e.get(s.find('E'),-1),file=open('/output/'+c[:-2]+'out','a'))
